@@ -2,7 +2,7 @@
   "name": "gladys-watts-vision",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Watts Vision+ thermostats for Gladys Assistant, through the Watts cloud.",
   "type": "module",
   "main": "index.js",
   "scripts": {

@@ -3,177 +3,738 @@
   "type": "device",
   "name": "Watts Vision+",
   "description": {
-    "en": "Thermostats Watts",
-    "fr": "Intégration Watts Vision+ pour Gladys Assistant.",
-    "de": "Watts Vision+-Integration für Gladys Assistant.",
-    "es": "Integración de Watts Vision+ para Gladys Assistant."
+    "en": "Control your Watts Vision+ thermostats and switches from Gladys",
+    "fr": "Pilotez vos thermostats et interrupteurs Watts Vision+ depuis Gladys",
+    "de": "Steuern Sie Ihre Watts Vision+ Thermostate und Schalter mit Gladys",
+    "es": "Controle sus termostatos e interruptores Watts Vision+ desde Gladys"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-watts-vision:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-watts-vision/main/cover.png",
   "categories": ["climate"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "The integration signs in to the Watts Vision+ cloud with OAuth2. Enter the token endpoint, the client ID (and secret if any) of your OAuth2 application, and a refresh token obtained for your Vision+ account. Your account needs a gateway with at least one paired device.",
+        "fr": "L'intégration se connecte au cloud Watts Vision+ en OAuth2. Saisissez l'URL du jeton, l'identifiant client (et le secret le cas échéant) de votre application OAuth2, et un jeton de rafraîchissement obtenu pour votre compte Vision+. Le compte doit avoir une passerelle avec au moins un appareil appairé.",
+        "de": "Die Integration meldet sich per OAuth2 an der Watts Vision+ Cloud an. Geben Sie Token-URL, Client-ID (ggf. Secret) Ihrer OAuth2-Anwendung und einen Refresh-Token Ihres Vision+ Kontos ein. Das Konto braucht ein Gateway mit mindestens einem gekoppelten Gerät.",
+        "es": "La integración se conecta a la nube Watts Vision+ mediante OAuth2. Introduzca la URL del token, el ID de cliente (y el secreto si lo hay) de su aplicación OAuth2 y un token de actualización de su cuenta Vision+. La cuenta necesita una pasarela con al menos un dispositivo emparejado."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/watts/",
+          "label": {
+            "en": "Home Assistant documentation",
+            "fr": "Documentation Home Assistant",
+            "de": "Home-Assistant-Dokumentation",
+            "es": "Documentación de Home Assistant"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "token_url",
+      "type": "string",
+      "label": {
+        "en": "Token URL",
+        "fr": "URL du jeton",
+        "de": "Token-URL",
+        "es": "URL del token"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "OAuth2 token endpoint of the Watts Vision+ sign-in service (https).",
+        "fr": "Point d'accès OAuth2 du jeton du service de connexion Watts Vision+ (https).",
+        "de": "OAuth2-Token-Endpunkt des Watts Vision+ Anmeldedienstes (https).",
+        "es": "Punto de acceso OAuth2 del token del servicio de inicio de sesión de Watts Vision+ (https)."
+      },
+      "placeholder": {
+        "en": "https://…/oauth2/v2.0/token",
+        "fr": "https://…/oauth2/v2.0/token",
+        "de": "https://…/oauth2/v2.0/token",
+        "es": "https://…/oauth2/v2.0/token"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "client_id",
+      "type": "string",
+      "label": {
+        "en": "Client ID",
+        "fr": "Identifiant client",
+        "de": "Client-ID",
+        "es": "ID de cliente"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Client ID of your OAuth2 application.",
+        "fr": "Identifiant client de votre application OAuth2.",
+        "de": "Client-ID Ihrer OAuth2-Anwendung.",
+        "es": "ID de cliente de su aplicación OAuth2."
+      },
+      "placeholder": {
+        "en": "e.g. 1a2b3c4d",
+        "fr": "ex. 1a2b3c4d",
+        "de": "z. B. 1a2b3c4d",
+        "es": "p. ej. 1a2b3c4d"
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "client_secret",
+      "type": "secret",
+      "label": {
+        "en": "Client secret",
+        "fr": "Secret client",
+        "de": "Client-Secret",
+        "es": "Secreto de cliente"
+      },
+      "description": {
+        "en": "Only if your OAuth2 application has one.",
+        "fr": "Seulement si votre application OAuth2 en possède un.",
+        "de": "Nur falls Ihre OAuth2-Anwendung eines hat.",
+        "es": "Solo si su aplicación OAuth2 tiene uno."
+      },
+      "required": false
+    },
+    {
+      "key": "refresh_token",
+      "type": "secret",
+      "label": {
+        "en": "Refresh token",
+        "fr": "Jeton de rafraîchissement",
+        "de": "Refresh-Token",
+        "es": "Token de actualización"
+      },
+      "description": {
+        "en": "Refresh token of your Vision+ account. It is renewed automatically.",
+        "fr": "Jeton de rafraîchissement de votre compte Vision+. Il est renouvelé automatiquement.",
+        "de": "Refresh-Token Ihres Vision+ Kontos. Er wird automatisch erneuert.",
+        "es": "Token de actualización de su cuenta Vision+. Se renueva automáticamente."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the thermostats are read from the cloud, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des thermostats dans le cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Thermostate aus der Cloud gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de los termostatos en la nube, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "thermostat_mode_changed",
+      "label": {
+        "en": "Thermostat mode changed",
+        "fr": "Mode du thermostat modifié",
+        "de": "Thermostat-Modus geändert",
+        "es": "Modo del termostato cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A thermostat switched to another mode (comfort, eco, schedule…).",
+        "fr": "Un thermostat est passé dans un autre mode (confort, éco, programme…).",
+        "de": "Ein Thermostat wechselte in einen anderen Modus (Komfort, Eco, Zeitprogramm…).",
+        "es": "Un termostato cambió a otro modo (confort, eco, programa…)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
         },
         {
-          "key": "target",
+          "key": "mode",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "Comfort",
+              "label": {
+                "en": "Comfort",
+                "fr": "Confort",
+                "de": "Komfort",
+                "es": "Confort"
+              }
+            },
+            {
+              "value": "Eco",
+              "label": {
+                "en": "Eco",
+                "fr": "Éco",
+                "de": "Eco",
+                "es": "Eco"
+              }
+            },
+            {
+              "value": "Program",
+              "label": {
+                "en": "Schedule",
+                "fr": "Programme",
+                "de": "Zeitprogramm",
+                "es": "Programa"
+              }
+            },
+            {
+              "value": "Defrost",
+              "label": {
+                "en": "Frost protection",
+                "fr": "Hors-gel",
+                "de": "Frostschutz",
+                "es": "Antihielo"
+              }
+            },
+            {
+              "value": "Off",
+              "label": {
+                "en": "Off",
+                "fr": "Arrêt",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            },
+            {
+              "value": "Timer",
+              "label": {
+                "en": "Timer",
+                "fr": "Minuterie",
+                "de": "Timer",
+                "es": "Temporizador"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          }
+        },
+        {
+          "key": "previous_mode",
+          "type": "string",
+          "label": {
+            "en": "Previous mode",
+            "fr": "Mode précédent",
+            "de": "Vorheriger Modus",
+            "es": "Modo anterior"
+          }
+        }
+      ]
+    },
+    {
+      "key": "thermostat_heating_changed",
+      "label": {
+        "en": "Heating started or stopped",
+        "fr": "Chauffe démarrée ou arrêtée",
+        "de": "Heizen gestartet oder gestoppt",
+        "es": "Calefacción iniciada o detenida"
+      },
+      "description": {
+        "en": "A thermostat started or stopped heating.",
+        "fr": "Un thermostat a commencé ou arrêté de chauffer.",
+        "de": "Ein Thermostat hat mit dem Heizen begonnen oder aufgehört.",
+        "es": "Un termostato empezó o dejó de calentar."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          },
+          "options": [
+            {
+              "value": "heating",
+              "label": {
+                "en": "Heating",
+                "fr": "Chauffe",
+                "de": "Heizt",
+                "es": "Calentando"
+              }
+            },
+            {
+              "value": "idle",
+              "label": {
+                "en": "Idle",
+                "fr": "Au repos",
+                "de": "Ruhend",
+                "es": "En reposo"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "device_availability_changed",
+      "label": {
+        "en": "Device online or offline",
+        "fr": "Appareil en ligne ou hors ligne",
+        "de": "Gerät online oder offline",
+        "es": "Dispositivo conectado o desconectado"
+      },
+      "description": {
+        "en": "A Watts device lost or regained its connection to the cloud.",
+        "fr": "Un appareil Watts a perdu ou retrouvé sa connexion au cloud.",
+        "de": "Ein Watts-Gerät hat die Verbindung zur Cloud verloren oder wiedergefunden.",
+        "es": "Un dispositivo Watts perdió o recuperó la conexión con la nube."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        },
+        {
+          "key": "status",
+          "type": "select",
+          "label": {
+            "en": "Status",
+            "fr": "Statut",
+            "de": "Status",
+            "es": "Estado"
+          },
+          "options": [
+            {
+              "value": "online",
+              "label": {
+                "en": "Online",
+                "fr": "En ligne",
+                "de": "Online",
+                "es": "Conectado"
+              }
+            },
+            {
+              "value": "offline",
+              "label": {
+                "en": "Offline",
+                "fr": "Hors ligne",
+                "de": "Offline",
+                "es": "Desconectado"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "Status",
+            "fr": "Statut",
+            "de": "Status",
+            "es": "Estado"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "set_thermostat_mode",
+      "label": {
+        "en": "Set the thermostat mode",
+        "fr": "Définir le mode du thermostat",
+        "de": "Thermostat-Modus festlegen",
+        "es": "Definir el modo del termostato"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Switch a thermostat to comfort, eco, schedule, frost protection or off.",
+        "fr": "Passe un thermostat en confort, éco, programme, hors-gel ou arrêt.",
+        "de": "Schaltet ein Thermostat auf Komfort, Eco, Zeitprogramm, Frostschutz oder Aus.",
+        "es": "Cambia un termostato a confort, eco, programa, antihielo o apagado."
+      },
+      "timeout_seconds": 20,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
           "required": true
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "Comfort",
+              "label": {
+                "en": "Comfort",
+                "fr": "Confort",
+                "de": "Komfort",
+                "es": "Confort"
+              }
+            },
+            {
+              "value": "Eco",
+              "label": {
+                "en": "Eco",
+                "fr": "Éco",
+                "de": "Eco",
+                "es": "Eco"
+              }
+            },
+            {
+              "value": "Program",
+              "label": {
+                "en": "Schedule",
+                "fr": "Programme",
+                "de": "Zeitprogramm",
+                "es": "Programa"
+              }
+            },
+            {
+              "value": "Defrost",
+              "label": {
+                "en": "Frost protection",
+                "fr": "Hors-gel",
+                "de": "Frostschutz",
+                "es": "Antihielo"
+              }
+            },
+            {
+              "value": "Off",
+              "label": {
+                "en": "Off",
+                "fr": "Arrêt",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "Mode applied",
+            "fr": "Mode appliqué",
+            "de": "Angewandter Modus",
+            "es": "Modo aplicado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_thermostat_temperature",
+      "label": {
+        "en": "Set the target temperature",
+        "fr": "Définir la température cible",
+        "de": "Zieltemperatur festlegen",
+        "es": "Definir la temperatura objetivo"
+      },
+      "description": {
+        "en": "Set the target temperature of a thermostat.",
+        "fr": "Définit la température cible d'un thermostat.",
+        "de": "Legt die Zieltemperatur eines Thermostats fest.",
+        "es": "Define la temperatura objetivo de un termostato."
+      },
+      "timeout_seconds": 20,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "required": true
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature",
+            "fr": "Température",
+            "de": "Temperatur",
+            "es": "Temperatura"
+          },
+          "required": true,
+          "min": 5,
+          "max": 30
+        }
+      ],
+      "outputs": [
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature applied",
+            "fr": "Température appliquée",
+            "de": "Angewandte Temperatur",
+            "es": "Temperatura aplicada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "activate_timer",
+      "label": {
+        "en": "Start the timer mode",
+        "fr": "Lancer le mode minuterie",
+        "de": "Timer-Modus starten",
+        "es": "Iniciar el modo temporizador"
+      },
+      "description": {
+        "en": "Hold a temperature for a given time, then resume the schedule.",
+        "fr": "Maintient une température pendant une durée donnée, puis reprend le programme.",
+        "de": "Hält eine Temperatur für eine bestimmte Zeit, dann folgt wieder das Zeitprogramm.",
+        "es": "Mantiene una temperatura durante un tiempo y luego retoma el programa."
+      },
+      "timeout_seconds": 20,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
+          "required": true
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature",
+            "fr": "Température",
+            "de": "Temperatur",
+            "es": "Temperatura"
+          },
+          "required": true,
+          "min": 5,
+          "max": 30
+        },
+        {
+          "key": "duration",
+          "type": "number",
+          "label": {
+            "en": "Duration (minutes)",
+            "fr": "Durée (minutes)",
+            "de": "Dauer (Minuten)",
+            "es": "Duración (minutos)"
+          },
+          "required": true,
+          "default": 60,
+          "min": 1,
+          "max": 1440
+        }
+      ],
+      "outputs": [
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature applied",
+            "fr": "Température appliquée",
+            "de": "Angewandte Temperatur",
+            "es": "Temperatura aplicada"
+          }
+        },
+        {
+          "key": "duration",
+          "type": "number",
+          "label": {
+            "en": "Duration (minutes)",
+            "fr": "Durée (minutes)",
+            "de": "Dauer (Minuten)",
+            "es": "Duración (minutos)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_thermostats",
+      "label": {
+        "en": "Refresh the thermostats",
+        "fr": "Rafraîchir les thermostats",
+        "de": "Thermostate aktualisieren",
+        "es": "Actualizar los termostatos"
+      },
+      "description": {
+        "en": "Read the latest states from the Watts cloud now.",
+        "fr": "Lit tout de suite les derniers états depuis le cloud Watts.",
+        "de": "Liest sofort die neuesten Zustände aus der Watts-Cloud.",
+        "es": "Lee ahora los últimos estados de la nube de Watts."
+      },
+      "timeout_seconds": 30,
+      "fields": [],
+      "outputs": [
+        {
+          "key": "refreshed",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Refreshed",
+            "fr": "Rafraîchi",
+            "de": "Aktualisiert",
+            "es": "Actualizado"
+          }
+        },
+        {
+          "key": "devices",
+          "type": "number",
+          "label": {
+            "en": "Devices",
+            "fr": "Appareils",
+            "de": "Geräte",
+            "es": "Dispositivos"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "heating_overview",
+      "label": {
+        "en": "Heating overview",
+        "fr": "Aperçu du chauffage",
+        "de": "Heizungsübersicht",
+        "es": "Resumen de la calefacción"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Temperature, target and mode of each thermostat, with a refresh button.",
+        "fr": "Température, consigne et mode de chaque thermostat, avec un bouton de rafraîchissement.",
+        "de": "Temperatur, Ziel und Modus jedes Thermostats, mit Aktualisieren-Knopf.",
+        "es": "Temperatura, objetivo y modo de cada termostato, con un botón de actualización."
+      },
+      "icon": "thermometer",
+      "action_timeout_seconds": 30
     }
   ]
 }

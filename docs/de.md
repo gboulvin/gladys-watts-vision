@@ -1,6 +1,6 @@
 # Watts Vision+
 
-Watts Vision+-Integration für Gladys Assistant.
+Steuern Sie Ihre Watts Vision+ Thermostate und Schalter mit Gladys über die Watts-Cloud (dieselbe API wie die Home-Assistant-Integration).
 
 ## Installation
 
@@ -10,12 +10,26 @@ Watts Vision+-Integration für Gladys Assistant.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Ihr Vision+ Konto braucht ein Gateway (BT-CT03-RF oder BT-ST03-RF) mit mindestens einem gekoppelten Gerät. Die Integration meldet sich per OAuth2 an der Watts-Cloud an. Tragen Sie im Tab **Konfiguration** ein:
+
+- **Token-URL**, **Client-ID** und, falls vorhanden, **Client-Secret**: die OAuth2-Anwendung für die Anmeldung;
+- **Refresh-Token**: für Ihr Vision+ Konto erhalten (wird automatisch erneuert und nie in den Logs angezeigt);
+- **Aktualisierungsintervall**: wie oft die Thermostate gelesen werden (mindestens 60 s).
+
+Speichern Sie und nutzen Sie dann **Verbindung testen**. Die Integration arbeitet nur über die Cloud: Im lokalen Netzwerk ist nichts erreichbar.
 
 ## Verwendung
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Öffnen Sie den Tab **Erkennung** und fügen Sie Ihre Geräte hinzu: Jedes Thermostat liefert gemessene Temperatur, Zieltemperatur und Modus (Komfort, Eco, Zeitprogramm, Frostschutz, Timer, Aus); jeder eigenständige Schalter erhält eine Ein/Aus-Steuerung. Neue Geräte können bis zu 15 Minuten brauchen, bis sie in der Watts-Cloud erscheinen.
+
+## Szenen und Dashboards
+
+**Auslöser**: Thermostat-Modus geändert, Heizen gestartet oder gestoppt, Gerät online oder offline.
+
+**Aktionen**: Thermostat-Modus festlegen, Zieltemperatur festlegen, Timer-Modus starten (Temperatur für eine Dauer halten), Thermostate aktualisieren.
+
+**Widget**: _Heizungsübersicht_ zeigt die Verbindung sowie Temperatur, Ziel und Modus jedes Thermostats, mit Aktualisieren-Knopf.
 
 ## Hilfe
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-watts-vision/issues).
+Eine Frage oder ein Problem? Fragen Sie im [Gladys-Community-Forum](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-watts-vision/issues). Wenn Geräte nicht verfügbar sind, prüfen Sie in der Vision+ App, ob das Gateway online ist.

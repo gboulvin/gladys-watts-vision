@@ -13,5 +13,17 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Watts Vision+ integration, created from the Gladys JavaScript template.
+- Watts cloud client (OAuth2 refresh token, the API used by the Home Assistant integration); the rotated token is kept under `/data`.
+- Thermostats (measured temperature, target temperature, mode) and standalone switches, refreshed by a single cloud request per interval.
+- Scene triggers (mode changed, heating started or stopped, device online or offline), scene actions (mode, target temperature, timer mode, refresh) and the _Heating overview_ dashboard widget.
+- Cloud-only transport, a _Test the connection_ button, English, French, German and Spanish texts, documentation and a cover image.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
+
+### Removed
+
+- The template demo devices, `src/weather.js` and their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-watts-vision/commits/main
