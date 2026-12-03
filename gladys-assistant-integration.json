@@ -8,8 +8,8 @@
     "de": "Steuern Sie Ihre Watts Vision+ Thermostate und Schalter mit Gladys",
     "es": "Controle sus termostatos e interruptores Watts Vision+ desde Gladys"
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-watts-vision:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-watts-vision:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-watts-vision/main/cover.png",
   "categories": ["climate"],
